@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A community platform to report lost belongings and help reunite items with their owners.">
+  <title>FindIt | Lost & Found</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="brand" href="index.html"><span class="brand-mark">F</span> FindIt</a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="pages/search.html">Browse Items</a>
+        <a href="pages/report.html">Report Item</a>
+        <a class="nav-login" href="#" data-notice="Login will be added in a later development stage.">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> COMMUNITY LOST & FOUND</span>
+          <h1>Lost something?<br><span>Let's find it.</span></h1>
+          <p>One small report can bring a treasured belonging back home. Search items or let the community know what you've found.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="pages/report.html">Report an item <span>↗</span></a>
+            <a class="btn btn-secondary" href="pages/search.html">Browse listings</a>
+          </div>
+          <div class="hero-note"><span class="note-icon">✦</span> Built to bring belongings and people back together.</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of lost belongings">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="floating-card card-wallet"><span class="item-emoji">👛</span><span><b>Wallet</b><small>Found near library</small></span><span class="mini-tag found">FOUND</span></div>
+          <div class="floating-card card-keys"><span class="item-emoji">🔑</span><span><b>Keys</b><small>Looking for owner</small></span></div>
+          <div class="illustration-center"><div class="center-ring">⌕</div><div class="center-caption">Find what<br>matters.</div></div>
+          <div class="floating-card card-bag"><span class="item-emoji">🎒</span><span><b>Backpack</b><small>Reported yesterday</small></span><span class="mini-tag lost">LOST</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions container">
+      <a class="action-tile" href="pages/report.html"><span class="tile-icon">＋</span><span><b>Report something lost</b><small>Tell others what you're looking for</small></span><span class="tile-arrow">↗</span></a>
+      <a class="action-tile" href="pages/report.html"><span class="tile-icon tile-icon-alt">⌁</span><span><b>Report something found</b><small>Help someone get their item back</small></span><span class="tile-arrow">↗</span></a>
+    </section>
+
+    <section class="recent-section container">
+      <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY BOARD</span><h2>Recently reported</h2><p>Take a look at the latest community listings.</p></div><a class="text-link" href="pages/search.html">View all items <span>→</span></a></div>
+      <div class="item-grid">
+        <article class="item-card"><div class="item-photo photo-wallet"><span>👛</span><span class="mini-tag found">FOUND</span></div><div class="item-info"><span class="item-category">Accessories</span><h3>Black leather wallet</h3><p class="item-location">⌖ Near the library</p><div class="item-footer"><span>Sample listing</span><a href="pages/details.html">Details ↗</a></div></div></article>
+        <article class="item-card"><div class="item-photo photo-bag"><span>🎒</span><span class="mini-tag lost">LOST</span></div><div class="item-info"><span class="item-category">Bags</span><h3>Blue backpack</h3><p class="item-location">⌖ Block 34</p><div class="item-footer"><span>Sample listing</span><a href="pages/details.html">Details ↗</a></div></div></article>
+        <article class="item-card"><div class="item-photo photo-earbuds"><span>🎧</span><span class="mini-tag found">FOUND</span></div><div class="item-info"><span class="item-category">Electronics</span><h3>Wireless earbuds</h3><p class="item-location">⌖ Near cafeteria</p><div class="item-footer"><span>Sample listing</span><a href="pages/details.html">Details ↗</a></div></div></article>
+      </div>
+      <p class="prototype-note">These are illustrative sample listings for the frontend prototype.</p>
+    </section>
+
+    <section class="how-section"><div class="container"><div class="section-heading centered"><span class="eyebrow">THREE SIMPLE STEPS</span><h2>Helping things find their way</h2><p>Getting started is simple.</p></div><div class="steps-grid"><article class="step"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Search</h3><p>Browse reports and look for an item that matches what you've lost.</p></article><article class="step"><span class="step-number">02</span><div class="step-icon">＋</div><h3>Report</h3><p>Share item details to let the community know about a lost or found belonging.</p></article><article class="step"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Reconnect</h3><p>Use the listing details to help identify an item and plan its return.</p></article></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">F</span> FindIt</a><p>Small acts of help. Big moments of relief.</p><span>© 2026 FindIt · Community prototype</span></div></footer>
+</body>
+</html>
