@@ -1,2 +1,30 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Browse Items | FindIt</title><link rel="stylesheet" href="../css/style.css"><script src="../js/main.js" defer></script></head><body><header class="site-header"><nav class="navbar container"><a class="brand" href="../index.html"><span class="brand-mark">F</span> FindIt</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="nav-links"><a href="../index.html">Home</a><a class="active" href="search.html">Browse Items</a><a href="report.html">Report Item</a><a href="#" data-notice="Login will be added in a later development stage.">Login</a></div></nav></header><main class="container" style="padding-block:65px"><span class="eyebrow">COMMUNITY BOARD</span><h1>Browse items</h1><p style="color:var(--muted)">A searchable listing page will be implemented in a later step.</p><div class="item-grid" style="margin-top:30px"><article class="item-card"><div class="item-photo photo-wallet"><span>👛</span><span class="mini-tag found">FOUND</span></div><div class="item-info"><span class="item-category">Sample</span><h3>Black leather wallet</h3><p class="item-location">⌖ Near the library</p></div></article><article class="item-card"><div class="item-photo photo-bag"><span>🎒</span><span class="mini-tag lost">LOST</span></div><div class="item-info"><span class="item-category">Sample</span><h3>Blue backpack</h3><p class="item-location">⌖ Block 34</p></div></article><article class="item-card"><div class="item-photo photo-earbuds"><span>🎧</span><span class="mini-tag found">FOUND</span></div><div class="item-info"><span class="item-category">Sample</span><h3>Wireless earbuds</h3><p class="item-location">⌖ Near cafeteria</p></div></article></div><p class="prototype-note">Illustrative sample listings only.</p></main><footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html"><span class="brand-mark">F</span> FindIt</a><p>Small acts of help. Big moments of relief.</p><span>© 2026 FindIt · Community prototype</span></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Browse Items | FindIt</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js" defer></script><script src="../js/search.js" defer></script>
+</head>
+<body>
+<header class="site-header"><nav class="navbar container">
+<a class="brand" href="../index.html"><span class="brand-mark">F</span> FindIt</a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<div class="nav-links"><a href="../index.html">Home</a><a class="active" href="search.html">Browse Items</a><a href="report.html">Report Item</a><a href="#" data-notice="Login will be added in a later development stage.">Login</a></div>
+</nav></header>
+<main class="container search-page">
+<section class="form-heading"><span class="eyebrow">COMMUNITY BOARD</span><h1>Browse items</h1><p>Search through reported belongings and narrow down the listings.</p></section>
+<section class="search-panel" aria-label="Search and filter listings">
+<div class="form-grid search-controls">
+<div class="form-field full"><label class="field-label" for="searchInput">Search by item or location</label><input id="searchInput" type="search" placeholder="e.g. wallet, library, backpack"></div>
+<div class="form-field"><label class="field-label" for="statusFilter">Report type</label><select id="statusFilter"><option value="all">Lost and Found</option><option value="lost">Lost</option><option value="found">Found</option></select></div>
+<div class="form-field"><label class="field-label" for="categoryFilter">Category</label><select id="categoryFilter"><option value="all">All categories</option><option>Electronics</option><option>Accessories</option><option>Bags</option><option>Books & stationery</option><option>Clothing</option><option>Keys</option><option>Documents</option><option>Other</option></select></div>
+</div><button class="btn btn-secondary reset-btn" id="resetFilters" type="button">Reset filters</button>
+</section>
+<div class="listing-heading"><p id="resultCount" aria-live="polite"></p></div>
+<section class="item-grid" id="listingGrid" aria-label="Item listings"></section>
+<div id="emptyState" class="empty-state" hidden><div>⌕</div><h2>No matching items</h2><p>Try changing your search or filters.</p></div>
+<p class="prototype-note">These listings are sample data for testing the search and filtering interface. Submitted reports are not stored yet.</p>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html"><span class="brand-mark">F</span> FindIt</a><p>Small acts of help. Big moments of relief.</p><span>© 2026 FindIt · Community prototype</span></div></footer>
+</body></html>
