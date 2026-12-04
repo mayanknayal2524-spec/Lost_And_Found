@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Item | FindIt</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/edit.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar container"><a class="brand" href="../index.html"><span class="brand-mark">F</span>
+        FindIt</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links"><a href="../index.html">Home</a><a href="search.html">Browse Items</a><a class="active"
+          href="report.html">Report Item</a><a href="#"
+          data-notice="Login will be added in a later development stage.">Login</a></div>
+    </nav>
+  </header>
+  <main class="container form-page">
+    <div class="form-heading"><span class="eyebrow">COMMUNITY CONTRIBUTION</span>
+      <h1>Report an item</h1>
+      <p>Share a few details to help someone find their belongings, or help reunite a found item with its owner.</p>
+    </div>
+    <form id="report-form" class="report-form" novalidate>
+      <div class="form-section-title"><span>01</span>
+        <div>
+          <h2>Basic information</h2>
+          <p>First, tell us what kind of report this is.</p>
+        </div>
+      </div>
+      <fieldset class="type-choice">
+        <legend class="field-label">I want to report an item as *</legend>
+        <div class="type-options"><label class="type-option"><input type="radio" name="type" value="Lost"
+              required><span><b>Lost item</b><small>I'm looking for something</small></span></label><label
+            class="type-option"><input type="radio" name="type" value="Found" required><span><b>Found
+                item</b><small>I've found something</small></span></label></div><small class="error"
+          data-error="type"></small>
+      </fieldset>
+      <div class="form-grid">
+        <div class="form-field full"><label class="field-label" for="item-name">Item name *</label><input id="item-name"
+            name="itemName" type="text" maxlength="100" placeholder="e.g. Black leather wallet" required><small
+            class="error" data-error="itemName"></small></div>
+        <div class="form-field"><label class="field-label" for="category">Category *</label><select id="category"
+            name="category" required>
+            <option value="">Choose a category</option>
+            <option>Electronics</option>
+            <option>Accessories</option>
+            <option>Bags</option>
+            <option>Clothing</option>
+            <option>Books & stationery</option>
+            <option>Keys</option>
+            <option>Documents</option>
+            <option>Other</option>
+          </select><small class="error" data-error="category"></small></div>
+        <div class="form-field"><label class="field-label" for="location">Location *</label><input id="location"
+            name="location" type="text" maxlength="150" placeholder="Where was it lost or found?" required><small
+            class="error" data-error="location"></small></div>
+        <div class="form-field"><label class="field-label" for="date">Date *</label><input id="date" name="date"
+            type="date" required><small class="error" data-error="date"></small></div>
+        <div class="form-field"><label class="field-label" for="time">Approximate time</label><input id="time"
+            name="time" type="time"></div>
+        <div class="form-field full"><label class="field-label" for="description">Description *</label><textarea
+            id="description" name="description" rows="5" maxlength="1000"
+            placeholder="Describe the item, its colour, distinctive features, or any useful details."
+            required></textarea><small class="field-hint">Avoid including sensitive personal information in your
+            description.</small><small class="error" data-error="description"></small></div>
+
+        <div class="form-field">
+          <label class="field-label" for="contactName">Contact name *</label>
+          <input id="contactName" name="contactName" type="text" maxlength="100" placeholder="Enter your name" required>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="phoneNumber">Phone number *</label>
+          <input id="phoneNumber" name="phoneNumber" type="tel" maxlength="15" placeholder="Enter your phone number"
+            required>
+        </div>
+        <div class="form-field full"><label class="field-label" for="item-image">Item photo</label><input
+            id="item-image" name="image" type="file" accept="image/png,image/jpeg,image/webp"><small
+            class="field-hint">Optional. Select an image from your device (PNG, JPEG or WebP).</small>
+          <div id="image-preview" class="image-preview" hidden><img id="preview-image"
+              alt="Selected item image preview"><button type="button" id="remove-image" class="remove-image">Remove
+              image</button></div>
+        </div>
+      </div>
+      <div class="form-actions"><a href="../index.html" class="btn btn-secondary">Cancel</a><button
+          class="btn btn-primary" type="submit">Review report <span>↗</span></button></div>
+      <p id="form-message" class="form-message" role="status"></p>
+      <p class="prototype-note">Reports are saved locally in this browser for this prototype. They are not yet shared
+        with other users or stored on a server.</p>
+    </form>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand footer-brand" href="../index.html"><span
+          class="brand-mark">F</span> FindIt</a>
+      <p>Small acts of help. Big moments of relief.</p><span>© 2026 FindIt · Community prototype</span>
+    </div>
+  </footer>
+</body>
+
+</html>

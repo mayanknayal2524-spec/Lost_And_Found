@@ -78,6 +78,140 @@ app.get('/api/reports', async (req, res) => {
     }
 });
 
+
+app.get('/api/reports/:id', async (req, res) => {
+    try {
+        const pool = await connectDB();
+
+        const result = await pool.request()
+            .input('id', sql.Int, req.params.id)
+            .query(`
+                SELECT *
+                FROM Reports
+                WHERE reportId = @id
+            `);
+
+        if (result.recordset.length === 0) {
+            return res.status(404).json({
+                message: "Report not found"
+            });
+        }
+
+        res.json(result.recordset[0]);
+    }
+    catch (err) {
+        console.log("FETCH REPORT ERROR:", err.message);
+
+        res.status(500).json({
+            message: "Failed to fetch report"
+        });
+    }
+});
+
+
+// DELETE: Remove a report
+app.delete('/api/reports/:id', async (req, res) => {
+    try {
+        const pool = await connectDB();
+
+        const result = await pool.request()
+            .input('id', sql.Int, req.params.id)
+            .query(`
+                DELETE FROM dbo.Reports
+                WHERE reportId = @id
+            `);
+
+        if (result.rowsAffected[0] === 0) {
+            return res.status(404).json({
+                message: "Report not found"
+            });
+        }
+
+        res.json({
+            message: "Report deleted successfully!"
+        });
+    }
+    catch (err) {
+        console.log("DELETE REPORT ERROR:", err.message);
+
+        res.status(500).json({
+            message: "Unable to delete report"
+        });
+    }
+});
+
+// PUT: Update an existing report
+app.put('/api/reports/:id', async (req, res) => {
+    try {
+        const pool = await connectDB();
+
+        const {
+            reportType,
+            itemName,
+            category,
+            location,
+            incidentDate,
+            incidentTime,
+            description,
+            contactName,
+            phoneNumber
+        } = req.body;
+
+        if (
+            !reportType || !itemName || !category ||
+            !location || !incidentDate || !contactName ||
+            !phoneNumber
+        ) {
+            return res.status(400).json({
+                message: "Please fill all required fields"
+            });
+        }
+
+        const result = await pool.request()
+            .input('id', sql.Int, req.params.id)
+            .input('reportType', sql.NVarChar(10), reportType)
+            .input('itemName', sql.NVarChar(100), itemName)
+            .input('category', sql.NVarChar(50), category)
+            .input('location', sql.NVarChar(200), location)
+            .input('incidentDate', sql.VarChar(10), incidentDate)
+            .input('incidentTime', sql.VarChar(8), incidentTime || null)
+            .input('description', sql.NVarChar(sql.MAX), description || null)
+            .input('contactName', sql.NVarChar(100), contactName)
+            .input('phoneNumber', sql.NVarChar(15), phoneNumber)
+            .query(`
+                UPDATE dbo.Reports
+                SET
+                    reportType = @reportType,
+                    itemName = @itemName,
+                    category = @category,
+                    location = @location,
+                    incidentDate = @incidentDate,
+                    incidentTime = @incidentTime,
+                    description = @description,
+                    contactName = @contactName,
+                    phoneNumber = @phoneNumber
+                WHERE reportId = @id
+            `);
+
+        if (result.rowsAffected[0] === 0) {
+            return res.status(404).json({
+                message: "Report not found"
+            });
+        }
+
+        res.json({
+            message: "Report updated successfully!"
+        });
+
+    } catch (err) {
+        console.log("UPDATE REPORT ERROR:", err.message);
+
+        res.status(500).json({
+            message: "Unable to update report"
+        });
+    }
+});
+
 // POST: Create a new report
 
 app.post(
@@ -105,7 +239,9 @@ app.post(
                 location,
                 incidentDate,
                 incidentTime,
-                description
+                description,
+                contactName,
+                phoneNumber
             } = req.body;
 
             // Basic validation
@@ -114,7 +250,9 @@ app.post(
                 !itemName ||
                 !category ||
                 !location ||
-                !incidentDate
+                !incidentDate ||
+                !contactName ||
+                !phoneNumber
             ) {
                 return res.status(400).json({
                     message: "Please fill in all required fields"
@@ -142,29 +280,35 @@ app.post(
                 .input('incidentDate', sql.VarChar(10), incidentDate)
                 .input('incidentTime', sql.VarChar(8), incidentTime || null)
                 .input('description', sql.NVarChar(sql.MAX), description || null)
+                .input('contactName', sql.NVarChar(100), contactName)
+                .input('phoneNumber', sql.NVarChar(15), phoneNumber)
                 .input('imageUrl', sql.NVarChar(500), imageUrl)
                 .query(`
-                    INSERT INTO dbo.Reports (
-                        reportType,
-                        itemName,
-                        category,
-                        location,
-                        incidentDate,
-                        incidentTime,
-                        description,
-                        imageUrl
-                    )
-                    OUTPUT INSERTED.*
-                    VALUES (
-                        @reportType,
-                        @itemName,
-                        @category,
-                        @location,
-                        CONVERT(DATE, @incidentDate, 23),
-                        TRY_CONVERT(TIME, @incidentTime),
-                        @description,
-                        @imageUrl
-                    )
+                        INSERT INTO dbo.Reports (
+                            reportType,
+                            itemName,
+                            category,
+                            location,
+                            incidentDate,
+                            incidentTime,
+                            description,
+                            imageUrl,
+                            contactName,
+                            phoneNumber
+                        )
+                        OUTPUT INSERTED.*
+                        VALUES (
+                            @reportType,
+                            @itemName,
+                            @category,
+                            @location,
+                            CONVERT(DATE, @incidentDate, 23),
+                            TRY_CONVERT(TIME, @incidentTime),
+                            @description,
+                            @imageUrl,
+                            @contactName,
+                            @phoneNumber
+                        )
                 `);
 
             res.status(201).json({
@@ -187,25 +331,4 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
-});
-
-app.get('/api/reports', async (req, res) => {
-    try {
-        const pool = await connectDB();
-
-        const result = await pool.request().query(`
-            SELECT *
-            FROM Reports
-            ORDER BY createdAt DESC
-        `);
-
-        res.json(result.recordset);
-    }
-    catch (err) {
-        console.log("SQL ERROR:", err);
-
-        res.status(500).json({
-            message: "Failed to fetch reports"
-        });
-    }
 });

@@ -1,7 +1,7 @@
 const reportForm = document.getElementById("report-form");
 const imageInput = document.getElementById("item-image");
-const previewBox = document.getElementById("image-preview");
 const previewImage = document.getElementById("preview-image");
+const previewBox = document.getElementById("image-preview");
 const removeImageButton = document.getElementById("remove-image");
 const formMessage = document.getElementById("form-message");
 
@@ -59,6 +59,8 @@ reportForm?.addEventListener("submit", async (event) => {
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
   const description = document.getElementById("description").value.trim();
+  const contactName = document.getElementById("contactName").value.trim();
+  const phoneNumber = document.getElementById("phoneNumber").value.trim();
 
   const errors = {};
 
@@ -68,6 +70,12 @@ reportForm?.addEventListener("submit", async (event) => {
   if (!location) errors.location = "Enter the location.";
   if (!date) errors.date = "Select a date.";
   if (!description) errors.description = "Add a short description.";
+  if (!contactName) errors.contactName = "Enter your contact name.";
+  if (!phoneNumber) {
+    errors.phoneNumber = "Enter your phone number.";
+  } else if (!/^\+?[0-9]{10,15}$/.test(phoneNumber)) {
+    errors.phoneNumber = "Enter a valid phone number (10–15 digits).";
+  }
 
   if (Object.keys(errors).length) {
     Object.entries(errors).forEach(([field, message]) => {
@@ -95,6 +103,8 @@ reportForm?.addEventListener("submit", async (event) => {
   formData.append("incidentDate", date);
   formData.append("incidentTime", time || "");
   formData.append("description", description);
+  formData.append("contactName", contactName);
+  formData.append("phoneNumber", phoneNumber);
 
   // Add image if selected
   const file = imageInput.files[0];

@@ -52,6 +52,16 @@ async function loadReports() {
     }
 }
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
 // Search and filter reports
 function renderListings() {
     const term = searchInput.value.trim().toLowerCase();
@@ -78,33 +88,42 @@ function renderListings() {
     listingGrid.innerHTML = filtered.map(item => {
 
         const visual = item.image
-            ? `<img src="${item.image}" alt="Item image" style="width:100%;height:100%;object-fit:cover">`
+            ? `<img src="${escapeHTML(item.image)}" alt="Item image"
+                style="width:100%;height:100%;object-fit:cover">`
             : `<span>📦</span>`;
 
         return `
-            <article class="item-card">
+            <article class="item-card"
+                style="cursor:pointer"
+                role="link"
+                tabindex="0"
+                onclick="window.location.href='details.html?id=${Number(item.id)}'"
+                onkeydown="if(event.key === 'Enter') window.location.href='details.html?id=${Number(item.id)}'">
+
                 <div class="item-photo">
                     ${visual}
-                    <span class="mini-tag ${item.type}">
-                        ${item.type.toUpperCase()}
+                    <span class="mini-tag ${escapeHTML(item.type)}">
+                        ${escapeHTML(item.type.toUpperCase())}
                     </span>
                 </div>
 
                 <div class="item-info">
-                    <span class="item-category">${item.category}</span>
+                    <span class="item-category">
+                        ${escapeHTML(item.category)}
+                    </span>
 
-                    <h3>${item.itemName}</h3>
+                    <h3>${escapeHTML(item.itemName)}</h3>
 
                     <p class="item-location">
-                        ⌖ ${item.location}
+                        ⌖ ${escapeHTML(item.location)}
                     </p>
 
                     <p class="item-description">
-                        ${item.description}
+                        ${escapeHTML(item.description)}
                     </p>
 
                     ${item.date
-                        ? `<p class="item-location">Date: ${item.date}</p>`
+                        ? `<p class="item-location">Date: ${escapeHTML(item.date)}</p>`
                         : ""}
                 </div>
             </article>

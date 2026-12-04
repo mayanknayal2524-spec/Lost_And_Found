@@ -1,2 +1,40 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Item Details | FindIt</title><link rel="stylesheet" href="../css/style.css"><script src="../js/main.js" defer></script></head><body><header class="site-header"><nav class="navbar container"><a class="brand" href="../index.html"><span class="brand-mark">F</span> FindIt</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="nav-links"><a href="../index.html">Home</a><a href="search.html">Browse Items</a><a href="report.html">Report Item</a><a href="#" data-notice="Login will be added in a later development stage.">Login</a></div></nav></header><main class="container" style="padding-block:65px"><span class="eyebrow">ITEM INFORMATION</span><h1>Item details</h1><div class="item-card" style="max-width:650px;margin-top:25px"><div class="item-photo photo-wallet" style="height:250px"><span>👛</span><span class="mini-tag found">FOUND</span></div><div class="item-info"><span class="item-category">Accessories · Sample listing</span><h3>Black leather wallet</h3><p class="item-location">⌖ Near the library</p><p style="color:var(--muted);margin-top:15px">Sample description: A black wallet was reportedly found near the library. The listing is illustrative and does not represent a real report.</p><a class="btn btn-secondary" href="search.html" style="margin-top:15px">← Browse items</a></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html"><span class="brand-mark">F</span> FindIt</a><p>Small acts of help. Big moments of relief.</p><span>© 2026 FindIt · Community prototype</span></div></footer></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Item Details | FindIt</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/details.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar container"><a class="brand" href="../index.html"><span class="brand-mark">F</span>
+                FindIt</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <div class="nav-links"><a href="../index.html">Home</a><a href="search.html">Browse Items</a><a
+                    href="report.html">Report Item</a><a href="#"
+                    data-notice="Login will be added in a later development stage.">Login</a></div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding-block:65px">
+        <span class="eyebrow">ITEM INFORMATION</span>
+        <h1>Item details</h1>
+
+        <div id="detailsContainer" class="item-card" style="max-width:650px;margin-top:25px;padding:25px">
+            <p>Loading item details...</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner"><a class="brand footer-brand" href="../index.html"><span
+                    class="brand-mark">F</span> FindIt</a>
+            <p>Small acts of help. Big moments of relief.</p><span>© 2026 FindIt · Community prototype</span>
+        </div>
+    </footer>
+</body>
+
+</html>

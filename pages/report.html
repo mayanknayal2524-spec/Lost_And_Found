@@ -67,6 +67,16 @@
             placeholder="Describe the item, its colour, distinctive features, or any useful details."
             required></textarea><small class="field-hint">Avoid including sensitive personal information in your
             description.</small><small class="error" data-error="description"></small></div>
+
+        <div class="form-field">
+          <label class="field-label" for="contactName">Contact name *</label>
+          <input id="contactName" name="contactName" type="text" maxlength="100" placeholder="Enter your name" required>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="phoneNumber">Phone number *</label>
+          <input id="phoneNumber" name="phoneNumber" type="tel" maxlength="15" placeholder="Enter your phone number"
+            required>
+        </div>
         <div class="form-field full"><label class="field-label" for="item-image">Item photo</label><input
             id="item-image" name="image" type="file" accept="image/png,image/jpeg,image/webp"><small
             class="field-hint">Optional. Select an image from your device (PNG, JPEG or WebP).</small>
