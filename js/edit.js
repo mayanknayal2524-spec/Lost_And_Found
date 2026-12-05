@@ -1,4 +1,7 @@
-
+if (!localStorage.getItem("token")) {
+    alert("Please login before editing a report.");
+    window.location.href = "login.html";
+}
 const editForm = document.getElementById("report-form");
 
 const params = new URLSearchParams(window.location.search);
@@ -70,7 +73,8 @@ editForm.addEventListener("submit", async (event) => {
             {
                 method: "PUT",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${localStorage.getItem("token")}`
                 },
                 body: JSON.stringify(updatedReport)
             }

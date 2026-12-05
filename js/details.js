@@ -152,10 +152,12 @@ async function loadItemDetails() {
                 deleteButton.disabled = true;
                 deleteButton.textContent = "Deleting...";
 
-                const deleteResponse = await fetch(
-                    `http://localhost:5000/api/reports/${reportId}`,
-                    { method: "DELETE" }
-                );
+                const deleteResponse = await fetch(`http://localhost:5000/api/reports/${reportId}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${localStorage.getItem("token")}`
+                    }
+                });
 
                 const result = await deleteResponse.json();
 

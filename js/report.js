@@ -1,3 +1,7 @@
+if (!localStorage.getItem("token")) {
+    alert("Please login before reporting an item.");
+    window.location.href = "login.html";
+} 
 const reportForm = document.getElementById("report-form");
 const imageInput = document.getElementById("item-image");
 const previewImage = document.getElementById("preview-image");
@@ -118,6 +122,9 @@ reportForm?.addEventListener("submit", async (event) => {
 
     const response = await fetch("http://localhost:5000/api/reports", {
       method: "POST",
+      headers: {
+          "Authorization": `Bearer ${localStorage.getItem("token")}`
+      },
       body: formData
     });
 

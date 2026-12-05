@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FindIt</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/login.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">F</span> FindIt
+            </a>
+
+            <button class="menu-toggle" aria-label="Toggle navigation"
+                aria-expanded="false">☰</button>
+
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="search.html">Browse Items</a>
+                <a href="report.html">Report Item</a>
+                <a class="nav-login active" href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding-block: 70px;">
+        <section class="item-card" style="max-width: 450px; margin: auto; padding: 35px;">
+
+            <span class="eyebrow">WELCOME BACK</span>
+            <h1 style="margin: 12px 0;">Student Login</h1>
+
+            <p style="color: var(--muted); margin-bottom: 25px;">
+                Login to your FindIt student account.
+            </p>
+
+            <form id="login-form">
+
+                <div class="form-field">
+                    <label class="field-label" for="registrationNo">
+                        Registration Number *
+                    </label>
+                    <input
+                        type="text"
+                        id="registrationNo"
+                        placeholder="Enter registration number"
+                        maxlength="30"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label class="field-label" for="password">
+                        Password *
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <p id="login-message" role="alert"
+                    style="margin: 12px 0; color: #f87171;"></p>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%;">
+                    Login
+                </button>
+
+            </form>
+
+            <p style="text-align: center; margin-top: 22px; color: var(--muted);">
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 FindIt. Lost something? Find it here.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
