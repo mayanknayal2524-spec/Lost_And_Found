@@ -11,7 +11,7 @@ const reportId = params.get("id");
 async function loadReport() {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/reports/${reportId}`
+            `https://findit-backend-9ta9.onrender.com/api/reports/${reportId}`
         );
 
         const report = await response.json();
@@ -69,7 +69,7 @@ editForm.addEventListener("submit", async (event) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/reports/${reportId}`,
+            `https://findit-backend-9ta9.onrender.com/api/reports/${reportId}`,
             {
                 method: "PUT",
                 headers: {

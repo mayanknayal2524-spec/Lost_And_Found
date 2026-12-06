@@ -21,7 +21,7 @@ function formatReport(report) {
             ? report.incidentDate.substring(0, 10)
             : "",
         image: report.imageUrl
-            ? `http://localhost:5000${report.imageUrl}`
+            ? `https://findit-backend-9ta9.onrender.com${report.imageUrl}`
             : ""
     };
 }
@@ -31,7 +31,7 @@ async function loadReports() {
     try {
         resultCount.textContent = "Loading reports...";
 
-        const response = await fetch("http://localhost:5000/api/reports");
+        const response = await fetch("https://findit-backend-9ta9.onrender.com/api/reports");
 
         if (!response.ok) {
             throw new Error("Could not load reports.");

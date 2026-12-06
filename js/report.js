@@ -120,7 +120,7 @@ reportForm?.addEventListener("submit", async (event) => {
   try {
     showMessage("Saving your report...", false);
 
-    const response = await fetch("http://localhost:5000/api/reports", {
+    const response = await fetch("https://findit-backend-9ta9.onrender.com/api/reports", {
       method: "POST",
       headers: {
           "Authorization": `Bearer ${localStorage.getItem("token")}`

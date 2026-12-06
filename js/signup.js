@@ -28,7 +28,7 @@ signupForm.addEventListener("submit", async (event) => {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/auth/signup",
+            "https://findit-backend-9ta9.onrender.com/api/auth/signup",
             {
                 method: "POST",
                 headers: {

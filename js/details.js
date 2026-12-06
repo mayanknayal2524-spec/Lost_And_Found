@@ -47,7 +47,7 @@ async function loadItemDetails() {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/reports/${reportId}`
+            `https://findit-backend-9ta9.onrender.com/api/reports/${reportId}`
         );
 
         const report = await response.json();
@@ -57,7 +57,7 @@ async function loadItemDetails() {
         }
 
         const image = report.imageUrl
-            ? `http://localhost:5000${report.imageUrl}`
+            ? `https://findit-backend-9ta9.onrender.com${report.imageUrl}`
             : "";
 
         const type = report.reportType.toLowerCase();
@@ -152,7 +152,7 @@ async function loadItemDetails() {
                 deleteButton.disabled = true;
                 deleteButton.textContent = "Deleting...";
 
-                const deleteResponse = await fetch(`http://localhost:5000/api/reports/${reportId}`, {
+                const deleteResponse = await fetch(`https://findit-backend-9ta9.onrender.com/api/reports/${reportId}`, {
                     method: "DELETE",
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem("token")}`
