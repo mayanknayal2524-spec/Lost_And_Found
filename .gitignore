@@ -19,3 +19,5 @@ logs/
 
 # Uploads (generated/local files)
 uploads/
+backend/uploads/
+backend/node_modules/

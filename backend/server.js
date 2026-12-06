@@ -8,7 +8,7 @@ const jwt = require('jsonwebtoken');
 
 require('dotenv').config();
 
-const { connectDB, sql } = require('./db');
+const { connectDB } = require('./db');
 
 const app = express();
 
@@ -93,14 +93,11 @@ app.get('/', (req, res) => {
 app.get('/api/reports', async (req, res) => {
     try {
         const pool = await connectDB();
-
-        const result = await pool.request().query(`
-            SELECT *
-            FROM dbo.Reports
-            ORDER BY createdAt DESC
+        const result = await pool.query(`
+            SELECT * FROM reports ORDER BY "createdAt" DESC
         `);
 
-        res.json(result.recordset);
+        res.json(result.rows);
     }
     catch (err) {
         console.log("GET REPORTS ERROR:", err.message);
@@ -115,21 +112,18 @@ app.get('/api/reports/:id', async (req, res) => {
     try {
         const pool = await connectDB();
 
-        const result = await pool.request()
-            .input('id', sql.Int, req.params.id)
-            .query(`
-                SELECT *
-                FROM Reports
-                WHERE reportId = @id
-            `);
+        const result = await pool.query(
+            'SELECT * FROM reports WHERE "reportId" = $1',
+            [req.params.id]
+        );
 
-        if (result.recordset.length === 0) {
+        if (result.rows.length === 0) {
             return res.status(404).json({
                 message: "Report not found"
             });
         }
 
-        res.json(result.recordset[0]);
+        res.json(result.rows[0]);
     }
     catch (err) {
         console.log("FETCH REPORT ERROR:", err.message);
@@ -147,16 +141,12 @@ app.delete('/api/reports/:id', authenticateToken, async (req, res) => {
     try {
         const pool = await connectDB();
 
-        const result = await pool.request()
-            .input('id', sql.Int, req.params.id)
-            .input('userId', sql.Int, req.user.userId)
-            .query(`
-                DELETE FROM dbo.Reports
-                WHERE reportId = @id
-                AND UserId = @userId
-            `);
+        const result = await pool.query(
+            'DELETE FROM reports WHERE "reportId" = $1 AND "UserId" = $2',
+            [req.params.id, req.user.userId]
+        );
 
-        if (result.rowsAffected[0] === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 message: "Report not found or you are not authorized to delete it"
             });
@@ -203,35 +193,35 @@ app.put('/api/reports/:id', authenticateToken, async (req, res) => {
             });
         }
 
-        const result = await pool.request()
-            .input('id', sql.Int, req.params.id)
-            .input('userId', sql.Int, req.user.userId)
-            .input('reportType', sql.NVarChar(10), reportType)
-            .input('itemName', sql.NVarChar(100), itemName)
-            .input('category', sql.NVarChar(50), category)
-            .input('location', sql.NVarChar(200), location)
-            .input('incidentDate', sql.VarChar(10), incidentDate)
-            .input('incidentTime', sql.VarChar(8), incidentTime || null)
-            .input('description', sql.NVarChar(sql.MAX), description || null)
-            .input('contactName', sql.NVarChar(100), contactName)
-            .input('phoneNumber', sql.NVarChar(15), phoneNumber)
-            .query(`
-                UPDATE dbo.Reports
-                SET
-                    reportType = @reportType,
-                    itemName = @itemName,
-                    category = @category,
-                    location = @location,
-                    incidentDate = @incidentDate,
-                    incidentTime = @incidentTime,
-                    description = @description,
-                    contactName = @contactName,
-                    phoneNumber = @phoneNumber
-                WHERE reportId = @id
-                AND UserId = @userId
-            `);
+        const result = await pool.query(
+            `UPDATE reports
+            SET "reportType" = $1,
+                "itemName" = $2,
+                category = $3,
+                location = $4,
+                "incidentDate" = $5,
+                "incidentTime" = $6,
+                description = $7,
+                "contactName" = $8,
+                "phoneNumber" = $9
+            WHERE "reportId" = $10
+            AND "UserId" = $11`,
+            [
+                reportType,
+                itemName,
+                category,
+                location,
+                incidentDate,
+                incidentTime || null,
+                description || null,
+                contactName,
+                phoneNumber,
+                req.params.id,
+                req.user.userId
+            ]
+        );
 
-        if (result.rowsAffected[0] === 0) {
+        if (result.rowCount === 0) {
             return res.status(404).json({
                 message: "Report not found or you are not authorized to edit it"
             });
@@ -311,51 +301,39 @@ app.post(
 
             const pool = await connectDB();
 
-            const result = await pool.request()
-                .input('userId', sql.Int, req.user.userId)
-                .input('reportType', sql.NVarChar(10), reportType)
-                .input('itemName', sql.NVarChar(100), itemName)
-                .input('category', sql.NVarChar(50), category)
-                .input('location', sql.NVarChar(200), location)
-                .input('incidentDate', sql.VarChar(10), incidentDate)
-                .input('incidentTime', sql.VarChar(8), incidentTime || null)
-                .input('description', sql.NVarChar(sql.MAX), description || null)
-                .input('contactName', sql.NVarChar(100), contactName)
-                .input('phoneNumber', sql.NVarChar(15), phoneNumber)
-                .input('imageUrl', sql.NVarChar(500), imageUrl)
-                .query(`
-                        INSERT INTO dbo.Reports (
-                            UserId,
-                            reportType,
-                            itemName,
-                            category,
-                            location,
-                            incidentDate,
-                            incidentTime,
-                            description,
-                            imageUrl,
-                            contactName,
-                            phoneNumber
-                        )
-                        OUTPUT INSERTED.*
-                        VALUES (
-                            @userId,
-                            @reportType,
-                            @itemName,
-                            @category,
-                            @location,
-                            CONVERT(DATE, @incidentDate, 23),
-                            TRY_CONVERT(TIME, @incidentTime),
-                            @description,
-                            @imageUrl,
-                            @contactName,
-                            @phoneNumber
-                        )
-                `);
-
+            const result = await pool.query(
+                `INSERT INTO reports (
+                    "UserId",
+                    "reportType",
+                    "itemName",
+                    category,
+                    location,
+                    "incidentDate",
+                    "incidentTime",
+                    description,
+                    "imageUrl",
+                    "contactName",
+                    "phoneNumber"
+                )
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+                RETURNING *`,
+                [
+                    req.user.userId,
+                    reportType,
+                    itemName,
+                    category,
+                    location,
+                    incidentDate,
+                    incidentTime || null,
+                    description || null,
+                    imageUrl,
+                    contactName,
+                    phoneNumber
+                ]
+            );
             res.status(201).json({
                 message: "Report submitted successfully!",
-                report: result.recordset[0]
+                report: result.rows[0]
             });
 
         } catch (err) {
@@ -393,15 +371,12 @@ app.post('/api/auth/signup', async (req, res) => {
         const pool = await connectDB();
 
         // Check whether the student already exists
-        const existingUser = await pool.request()
-            .input('registrationNo', sql.NVarChar(30), regNo)
-            .query(`
-                SELECT UserId
-                FROM dbo.Users
-                WHERE RegistrationNo = @registrationNo
-            `);
+        const existingUser = await pool.query(
+            `SELECT "UserId" FROM users WHERE "RegistrationNo" = $1`,
+            [regNo]
+        );
 
-        if (existingUser.recordset.length > 0) {
+        if (existingUser.rows.length > 0) {
             return res.status(409).json({
                 message: "Registration number already exists"
             });
@@ -411,13 +386,11 @@ app.post('/api/auth/signup', async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         // Save student in database
-        await pool.request()
-            .input('registrationNo', sql.NVarChar(30), regNo)
-            .input('passwordHash', sql.NVarChar(255), hashedPassword)
-            .query(`
-                INSERT INTO dbo.Users (RegistrationNo, PasswordHash)
-                VALUES (@registrationNo, @passwordHash)
-            `);
+        await pool.query(
+            `INSERT INTO users ("RegistrationNo", "PasswordHash")
+             VALUES ($1, $2)`,
+            [regNo, hashedPassword]
+        );
 
         res.status(201).json({
             message: "Account created successfully!"
@@ -446,26 +419,25 @@ app.post('/api/auth/login', async (req, res) => {
         const pool = await connectDB();
 
         // Find student by registration number
-        const result = await pool.request()
-            .input('registrationNo', sql.NVarChar(30), registrationNo.trim())
-            .query(`
-                SELECT UserId, RegistrationNo, PasswordHash
-                FROM dbo.Users
-                WHERE RegistrationNo = @registrationNo
-            `);
+        const result = await pool.query(
+            `SELECT "UserId", "RegistrationNo", "PasswordHash"
+             FROM users
+             WHERE "RegistrationNo" = $1`,
+            [registrationNo.trim()]
+        );
 
-        if (result.recordset.length === 0) {
+        if (result.rows.length === 0) {
             return res.status(401).json({
                 message: "Invalid registration number or password"
             });
         }
 
-        const user = result.recordset[0];
+        const user = result.rows[0];
 
         // Compare entered password with stored hash
         const isPasswordValid = await bcrypt.compare(
             password,
-            user.PasswordHash
+            user["PasswordHash"]
         );
 
         if (!isPasswordValid) {
@@ -477,8 +449,8 @@ app.post('/api/auth/login', async (req, res) => {
         // Generate login token
         const token = jwt.sign(
             {
-                userId: user.UserId,
-                registrationNo: user.RegistrationNo
+                userId: user["UserId"],
+                registrationNo: user["RegistrationNo"]
             },
             process.env.JWT_SECRET,
             { expiresIn: '2h' }
@@ -488,8 +460,8 @@ app.post('/api/auth/login', async (req, res) => {
             message: "Login successful!",
             token: token,
             user: {
-                userId: user.UserId,
-                registrationNo: user.RegistrationNo
+                userId: user["UserId"],
+                registrationNo: user["RegistrationNo"]
             }
         });
 
